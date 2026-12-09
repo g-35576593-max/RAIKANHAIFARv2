@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3ee">
+  <meta name="description" content="Galeri kenangan dan buku tetamu majlis HAIQAL & FARHANAH.">
+  <title>HAIQAL & FARHANAH — Galeri Kenangan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">KENANGAN YANG DIABADIKAN</p>
+      <h1>HAIQAL <span>&</span> FARHANAH</h1>
+      <p class="hero-subtitle">Terima kasih kerana menjadi sebahagian daripada hari istimewa kami.</p>
+      <a class="scroll-link" href="#galeri">LIHAT GALERI <span>↓</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">A DAY TO REMEMBER</p>
+      <h2>Setiap detik, satu kenangan.</h2>
+      <p>Himpunan momen indah yang dikongsi bersama keluarga dan sahabat.</p>
+    </section>
+
+    <section id="galeri" class="gallery-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE GALLERY</p>
+          <h2>Galeri Kenangan</h2>
+        </div>
+        <span id="photo-count" class="photo-count">Memuatkan gambar…</span>
+      </div>
+      <div id="gallery" class="gallery-grid" aria-live="polite">
+        <div class="loading">Memuatkan galeri…</div>
+      </div>
+      <p id="gallery-note" class="gallery-note"></p>
+    </section>
+
+    <section class="guestbook">
+      <p class="eyebrow">WITH LOVE</p>
+      <h2>Terima kasih</h2>
+      <p>Semoga kenangan hari ini sentiasa terpahat dalam ingatan.</p>
+      <div class="flourish">❧</div>
+    </section>
+  </main>
+
+  <footer>
+    <span>HAIQAL & FARHANAH</span>
+    <span>MADE WITH LOVE</span>
+  </footer>
+
+  <button id="owner-open" class="owner-trigger" type="button" aria-label="Log masuk pemilik">PEMILIK</button>
+
+  <dialog id="owner-dialog" class="owner-dialog">
+    <form method="dialog" class="dialog-close-row"><button class="icon-button" aria-label="Tutup">×</button></form>
+    <div id="login-panel">
+      <p class="eyebrow">OWNER ACCESS</p>
+      <h2>Log masuk pemilik</h2>
+      <p class="dialog-copy">Akses ini hanya untuk pemilik majlis.</p>
+      <form id="login-form" class="owner-form">
+        <label for="email">E-mel</label>
+        <input id="email" type="email" autocomplete="username" required>
+        <label for="password">Kata laluan</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <button class="primary-button" type="submit">LOG MASUK</button>
+        <p id="login-status" class="status" role="status"></p>
+      </form>
+    </div>
+    <div id="admin-panel" hidden>
+      <p class="eyebrow">OWNER DASHBOARD</p>
+      <h2>Urus galeri</h2>
+      <p class="dialog-copy">Gambar yang dimuat naik akan dipaparkan kepada semua tetamu.</p>
+      <form id="upload-form" class="owner-form">
+        <label for="photo-files">Pilih gambar</label>
+        <input id="photo-files" type="file" accept="image/jpeg,image/png,image/webp" multiple required>
+        <button class="primary-button" type="submit">MUAT NAIK GAMBAR</button>
+        <p id="upload-status" class="status" role="status"></p>
+      </form>
+      <div class="admin-actions">
+        <span id="admin-count"></span>
+        <button id="logout-button" class="text-button" type="button">LOG KELUAR</button>
+      </div>
+      <p class="small-note">Untuk memadam gambar, gunakan butang “Padam” pada gambar dalam galeri.</p>
+    </div>
+  </dialog>
+
+  <dialog id="image-dialog" class="image-dialog">
+    <form method="dialog"><button class="image-close" aria-label="Tutup">×</button></form>
+    <img id="lightbox-image" alt="Gambar kenangan majlis">
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
